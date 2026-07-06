@@ -1,0 +1,76 @@
+Project Context: HR Attrition Prediction (BI + IA)
+Overview
+Academic project requiring two combined objectives:
+Business Intelligence (BI): analyze data and produce insights/dashboard
+Artificial Intelligence (IA): build a predictive machine learning model
+Deployment: the solution must be deployed as a working, accessible application
+Methodology: CRISP-DM (Cross-Industry Standard Process for Data Mining), 6 phases — Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, Deployment.
+Topic
+HR Employee Attrition Analysis & Prediction
+Business problem
+Companies lose money and productivity when employees leave unexpectedly (turnover/attrition). The goal is to:
+Understand why employees leave (BI side)
+Predict which employees are at risk of leaving (IA side)
+So HR can act proactively before losing key people.
+Dataset
+Name: IBM HR Analytics Employee Attrition & Performance
+Source: Kaggle
+Size: ~1470 employee records, ~35 columns
+Key columns: Age, Department, JobRole, MonthlyIncome, OverTime, JobSatisfaction, YearsAtCompany, DistanceFromHome, Attrition (target)
+Target variable: `Attrition` (binary: Yes/No — will the employee leave)
+The Two Objectives
+BI Objective
+Build a dashboard/analysis answering:
+What is the overall attrition rate?
+Which departments/job roles have the highest turnover?
+Does overtime, low job satisfaction, or long commute correlate with leaving?
+Which age groups or income brackets are most affected?
+Output: charts (bar charts, correlation heatmap) + written insights.
+IA Objective
+Train a classification model to predict `Attrition` (Yes/No) based on an employee's profile.
+Algorithm: Random Forest or Logistic Regression (scikit-learn) — appropriate given dataset size, no need for deep learning
+Evaluation metrics: accuracy, precision, recall, confusion matrix
+Output: a saved model file (`.pkl`) usable for live predictions
+Deployment
+A Streamlit web app with two sections:
+BI dashboard (charts + insights)
+A form to enter an employee's details and get a live prediction
+Deployed via Streamlit Community Cloud, connected to a GitHub repo.
+Repository Structure
+```
+hr-attrition-prediction/
+├── data/
+│   ├── raw/                  ← original Kaggle CSV, untouched
+│   └── processed/            ← cleaned CSV after preparation
+├── notebooks/
+│   └── exploration.ipynb     ← data exploration + cleaning work
+├── src/
+│   ├── data_prep.py          ← cleaning/encoding functions
+│   ├── train_model.py        ← trains and saves the IA model
+│   └── bi_analysis.py        ← BI aggregations + chart functions
+├── models/
+│   └── attrition_model.pkl   ← saved trained model
+├── app/
+│   └── streamlit_app.py      ← the deployed dashboard + prediction app
+├── reports/
+│   └── report.md             ← business understanding + evaluation write-up
+├── requirements.txt
+└── README.md
+```
+CRISP-DM Mapping
+Phase	What happens	Where
+Business Understanding	Define the attrition problem and success criteria	`reports/report.md`
+Data Understanding	Explore dataset, check distributions, missing values	`notebooks/exploration.ipynb`
+Data Preparation	Clean, encode categorical variables, train/test split	`src/data_prep.py`
+Modeling	BI: aggregations/charts. IA: train classifier	`src/bi_analysis.py`, `src/train_model.py`
+Evaluation	Check BI insights make sense + IA model metrics	`reports/report.md`
+Deployment	Streamlit app, deployed on Streamlit Cloud	`app/streamlit_app.py`
+Tech Stack
+Language: Python
+Libraries: pandas, scikit-learn, matplotlib, seaborn, streamlit, joblib
+Version control: GitHub
+Deployment: Streamlit Community Cloud
+Guiding Principles
+Dataset is small (~1470 rows) — no need for deep learning or heavy computation
+Prioritize an end-to-end working pipeline (raw data → cleaned data → model → app) before polishing any single part
+If scope must be cut, prioritize keeping deployment working over adding advanced feature engineering or hyperparameter tuning — a deployed, simple solution is preferred over an undeployed, sophisticated one
