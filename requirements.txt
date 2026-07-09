@@ -1,7 +1,8 @@
 pandas
-numpy
+numpy<2.5  # shap -> numba requires numpy<2.5; unpinned installs can resolve to numpy 2.5+ and break shap's import
 scikit-learn
 matplotlib
 seaborn
 streamlit
 jupyter
+shap

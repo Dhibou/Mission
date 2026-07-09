@@ -1,0 +1,38 @@
+{
+  "models": {
+    "random_forest": {
+      "accuracy": 0.8367346938775511,
+      "precision": 0.48484848484848486,
+      "recall": 0.3404255319148936,
+      "f1": 0.4,
+      "confusion_matrix": [
+        [
+          230,
+          17
+        ],
+        [
+          31,
+          16
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "accuracy": 0.8061224489795918,
+      "precision": 0.4074074074074074,
+      "recall": 0.46808510638297873,
+      "f1": 0.43564356435643564,
+      "confusion_matrix": [
+        [
+          215,
+          32
+        ],
+        [
+          25,
+          22
+        ]
+      ]
+    }
+  },
+  "selected_model": "gradient_boosting",
+  "selection_reason": "Highest recall on the attrition ('Yes') class, the metric that matters most for this business problem -- ties broken by accuracy."
+}
